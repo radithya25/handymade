@@ -16,6 +16,11 @@ class Product extends Model
 
     protected $casts = ['is_active' => 'boolean'];
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+        
     public function category()
     {
         return $this->belongsTo(Category::class);
