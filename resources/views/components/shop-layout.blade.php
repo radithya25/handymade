@@ -29,6 +29,8 @@
                     <a href="{{ route('cart.index') }}" class="hover:text-orange-600">
                         Keranjang ({{ auth()->user()->carts()->count() }})
                     </a>
+                    <a href="{{ route('addresses.index') }}" class="hover:text-orange-600">Alamat
+                    </a>
                     <a href="{{ route('dashboard') }}" class="hover:text-orange-600">Akun</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
