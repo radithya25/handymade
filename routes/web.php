@@ -1,14 +1,15 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\AddressController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\MidtransNotificationController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\CartController;
-use App\Http\Controllers\AddressController;
-use App\Http\Controllers\CheckoutController;
-use App\Http\Controllers\OrderController;
-use App\Http\Controllers\MidtransNotificationController;
-use App\Http\Controllers\PaymentController;
 
 //Route::get('/', function () {
 //    return view('welcome');
@@ -25,10 +26,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
     Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
     Route::patch('/cart/{cart}', [CartController::class, 'update'])->name('cart.update');
     Route::delete('/cart/{cart}', [CartController::class, 'destroy'])->name('cart.destroy');
+
     Route::get('/addresses', [AddressController::class, 'index'])->name('addresses.index');
     Route::get('/addresses/search', [AddressController::class, 'search'])
         ->middleware('throttle:30,1')
@@ -36,18 +39,26 @@ Route::middleware('auth')->group(function () {
     Route::post('/addresses', [AddressController::class, 'store'])->name('addresses.store');
     Route::patch('/addresses/{address}/default', [AddressController::class, 'makeDefault'])->name('addresses.default');
     Route::delete('/addresses/{address}', [AddressController::class, 'destroy'])->name('addresses.destroy');
-        Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
+
+    Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
     Route::get('/checkout/shipping-options', [CheckoutController::class, 'shippingOptions'])
         ->middleware('throttle:20,1')
         ->name('checkout.shipping');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
-        Route::post('/orders/{order}/pay', [PaymentController::class, 'token'])->name('orders.pay');
+    Route::post('/orders/{order}/pay', [PaymentController::class, 'token'])->name('orders.pay');
     Route::post('/orders/{order}/sync', [PaymentController::class, 'sync'])
         ->middleware('throttle:10,1')
         ->name('orders.sync');
 });
 
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+});
+
+// Dipanggil oleh server Midtrans, jadi tidak di balik login dan dikecualikan dari CSRF.
 Route::post('/midtrans/notification', [MidtransNotificationController::class, 'handle'])
     ->name('midtrans.notification');
+
 require __DIR__.'/auth.php';
