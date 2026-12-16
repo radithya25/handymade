@@ -29,4 +29,22 @@ class Order extends Model
     {
         return $this->hasMany(PaymentNotification::class);
     }
+        public function getRouteKeyName(): string
+    {
+        return 'invoice_number';
+    }
+
+    public function statusLabel(): string
+    {
+        return match ($this->status) {
+            'pending' => 'Menunggu Pembayaran',
+            'paid' => 'Dibayar',
+            'processing' => 'Diproses',
+            'shipped' => 'Dikirim',
+            'completed' => 'Selesai',
+            'expired' => 'Kedaluwarsa',
+            'cancelled' => 'Dibatalkan',
+            default => $this->status,
+        };
+    }
 }

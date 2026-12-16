@@ -57,6 +57,10 @@
             <p class="text-lg font-bold">
                 Total: <span class="text-orange-600">Rp {{ number_format($totalPrice, 0, ',', '.') }}</span>
             </p>
+            <a href="{{ route('checkout.create') }}"
+                class="rounded-md bg-orange-600 px-5 py-2 text-sm font-semibold text-white hover:bg-orange-700">
+                Lanjut ke Checkout
+            </a>
         </div>
     @endif
 </x-shop-layout>

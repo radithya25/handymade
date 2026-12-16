@@ -5,6 +5,10 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\AddressController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\MidtransNotificationController;
+use App\Http\Controllers\PaymentController;
 
 //Route::get('/', function () {
 //    return view('welcome');
@@ -32,6 +36,18 @@ Route::middleware('auth')->group(function () {
     Route::post('/addresses', [AddressController::class, 'store'])->name('addresses.store');
     Route::patch('/addresses/{address}/default', [AddressController::class, 'makeDefault'])->name('addresses.default');
     Route::delete('/addresses/{address}', [AddressController::class, 'destroy'])->name('addresses.destroy');
+        Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
+    Route::get('/checkout/shipping-options', [CheckoutController::class, 'shippingOptions'])
+        ->middleware('throttle:20,1')
+        ->name('checkout.shipping');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+        Route::post('/orders/{order}/pay', [PaymentController::class, 'token'])->name('orders.pay');
+    Route::post('/orders/{order}/sync', [PaymentController::class, 'sync'])
+        ->middleware('throttle:10,1')
+        ->name('orders.sync');
 });
 
+Route::post('/midtrans/notification', [MidtransNotificationController::class, 'handle'])
+    ->name('midtrans.notification');
 require __DIR__.'/auth.php';
