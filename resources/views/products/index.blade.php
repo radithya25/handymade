@@ -17,7 +17,7 @@
     @else
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             @foreach ($products as $product)
-                @php $image = $product->images->first(); @endphp
+                @php $image = $product->images->firstWhere('is_primary', true) ?? $product->images->first(); @endphp
                 <div class="bg-white rounded-lg border overflow-hidden flex flex-col">
                     @if ($image)
                         <img src="{{ asset('storage/' . $image->path) }}" alt="{{ $product->name }}"

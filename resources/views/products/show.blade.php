@@ -5,10 +5,28 @@
 
     <div class="mt-4 grid md:grid-cols-2 gap-8 bg-white border rounded-lg p-6">
         <div>
-            @php $image = $product->images->firstWhere('is_primary', true) ?? $product->images->first(); @endphp
-            @if ($image)
-                <img src="{{ asset('storage/' . $image->path) }}" alt="{{ $product->name }}"
-                     class="w-full rounded-lg object-cover">
+            @php
+                $images = $product->images;
+                $main = $images->firstWhere('is_primary', true) ?? $images->first();
+            @endphp
+
+            @if ($main)
+                <div x-data="{ active: '{{ asset('storage/' . $main->path) }}' }">
+                    <img :src="active" alt="{{ $product->name }}" class="w-full rounded-lg object-cover">
+
+                    @if ($images->count() > 1)
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            @foreach ($images as $img)
+                                <button type="button"
+                                        @click="active = '{{ asset('storage/' . $img->path) }}'"
+                                        class="border rounded overflow-hidden">
+                                    <img src="{{ asset('storage/' . $img->path) }}" alt=""
+                                         class="h-16 w-16 object-cover">
+                                </button>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
             @else
                 <div class="h-72 bg-gray-200 rounded-lg flex items-center justify-center text-gray-500">
                     Belum ada foto

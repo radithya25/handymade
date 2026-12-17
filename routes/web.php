@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\ProductImageController as AdminProductImageController;
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
@@ -10,6 +13,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+
 
 //Route::get('/', function () {
 //    return view('welcome');
@@ -55,6 +59,14 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::resource('categories', AdminCategoryController::class)->except('show');
+    Route::resource('products', AdminProductController::class)->except('show');
+    Route::post('products/{product}/images', [AdminProductImageController::class, 'store'])
+        ->name('products.images.store');
+    Route::patch('product-images/{image}/primary', [AdminProductImageController::class, 'primary'])
+        ->name('products.images.primary');
+    Route::delete('product-images/{image}', [AdminProductImageController::class, 'destroy'])
+        ->name('products.images.destroy');
 });
 
 // Dipanggil oleh server Midtrans, jadi tidak di balik login dan dikecualikan dari CSRF.
