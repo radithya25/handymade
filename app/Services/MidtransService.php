@@ -85,6 +85,11 @@ class MidtransService
                 $this->deductStock($locked);
                 $locked->status = 'paid';
                 $locked->paid_at = now();
+
+                $locked->trackings()->create([
+                    'description' => 'Pembayaran diterima.',
+                    'occurred_at' => now(),
+                ]);
             } elseif ($transactionStatus === 'expire') {
                 $locked->status = 'expired';
             } elseif (in_array($transactionStatus, ['deny', 'cancel', 'failure'], true)) {

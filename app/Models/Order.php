@@ -47,4 +47,11 @@ class Order extends Model
             default => $this->status,
         };
     }
+    
+    public function trackings()
+    {
+        return $this->hasMany(OrderTracking::class)
+            ->orderByDesc('occurred_at')
+            ->orderByDesc('id');
+    }
 }

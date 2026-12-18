@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ProductImageController as AdminProductImageController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
@@ -50,6 +51,8 @@ Route::middleware('auth')->group(function () {
         ->name('checkout.shipping');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 
+    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::post('/orders/{order}/pay', [PaymentController::class, 'token'])->name('orders.pay');
     Route::post('/orders/{order}/sync', [PaymentController::class, 'sync'])
@@ -67,6 +70,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         ->name('products.images.primary');
     Route::delete('product-images/{image}', [AdminProductImageController::class, 'destroy'])
         ->name('products.images.destroy');
+    Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');
+    Route::get('orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
+    Route::patch('orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
+    Route::post('orders/{order}/tracking', [AdminOrderController::class, 'addTracking'])->name('orders.tracking');
 });
 
 // Dipanggil oleh server Midtrans, jadi tidak di balik login dan dikecualikan dari CSRF.
