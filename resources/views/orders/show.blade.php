@@ -43,6 +43,10 @@
                     <p>Nomor resi: <span class="font-semibold">{{ $order->tracking_number }}</span></p>
                 @endif
             </section>
+            <section class="bg-white border rounded-lg p-4">
+                <h2 class="font-semibold mb-3">Riwayat pesanan</h2>
+                <x-order-timeline :trackings="$order->trackings" />
+            </section>
         </div>
 
         <aside class="bg-white border rounded-lg p-4 h-fit text-sm">

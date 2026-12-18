@@ -121,6 +121,11 @@ class CheckoutController extends Controller
                 ]);
             }
 
+            $order->trackings()->create([
+                'description' => 'Pesanan dibuat. Menunggu pembayaran.',
+                'occurred_at' => now(),
+            ]);
+
             // Keranjang dikosongkan setelah pesanan terbentuk.
             $user->carts()->delete();
 

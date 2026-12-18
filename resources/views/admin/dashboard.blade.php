@@ -44,7 +44,7 @@
             @forelse ($latestOrders as $order)
                 <div class="flex justify-between gap-2 border-t py-2 text-sm first:border-t-0">
                     <span>
-                        {{ $order->invoice_number }}
+                        <a href="{{ route('admin.orders.show', $order) }}" class="hover:text-orange-600">{{ $order->invoice_number }}</a>
                         <span class="block text-xs text-gray-500">{{ $order->user->name }}</span>
                     </span>
                     <span class="text-right">

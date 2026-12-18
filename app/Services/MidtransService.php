@@ -85,10 +85,25 @@ class MidtransService
                 $this->deductStock($locked);
                 $locked->status = 'paid';
                 $locked->paid_at = now();
+
+                $locked->trackings()->create([
+                    'description' => 'Pembayaran diterima.',
+                    'occurred_at' => now(),
+                ]);
             } elseif ($transactionStatus === 'expire') {
                 $locked->status = 'expired';
+
+                $locked->trackings()->create([
+                    'description' => 'Batas waktu pembayaran habis. Pesanan kedaluwarsa.',
+                    'occurred_at' => now(),
+                ]);
             } elseif (in_array($transactionStatus, ['deny', 'cancel', 'failure'], true)) {
                 $locked->status = 'cancelled';
+
+                $locked->trackings()->create([
+                    'description' => 'Pembayaran gagal atau dibatalkan. Pesanan dibatalkan.',
+                    'occurred_at' => now(),
+                ]);
             }
             // status 'pending' atau 'challenge': pesanan tetap pending
 
